@@ -44,7 +44,7 @@ const FAQ_GROUPS: FaqGroup[] = [
 	},
 ];
 
-function FaqRow({
+const FaqRow = ({
 	item,
 	open,
 	onToggle,
@@ -52,7 +52,7 @@ function FaqRow({
 	item: FaqItem;
 	open: boolean;
 	onToggle: () => void;
-}) {
+}) => {
 	return (
 		<div
 			className={cn(
@@ -98,9 +98,9 @@ function FaqRow({
 			</div>
 		</div>
 	);
-}
+};
 
-export function Faqs() {
+export const Faqs = () => {
 	const [openQuestion, setOpenQuestion] = useState<string | null>(
 		FAQ_GROUPS[0].items[0].question,
 	);
@@ -141,4 +141,4 @@ export function Faqs() {
 			</div>
 		</section>
 	);
-}
+};

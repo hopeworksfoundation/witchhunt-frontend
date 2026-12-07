@@ -1,4 +1,9 @@
-import { findColumn } from "@/lib/sheet";
+import { useEffect, useState } from "react";
+import { fetchSheetRows, findColumn } from "@/lib/sheet";
+
+const SHEET_ID = "1yo7ImeRT_2Fhz6m3wcKtEv2k7KV7wkjcsBLdVgZvcd4";
+const TAB_NAME = "faqs";
+const SAVED_KEY = "faqs-v1";
 
 /**
  * FAQ rules. Sheet tab `faqs`, first row = headers:
@@ -42,6 +47,46 @@ export const buildFaqGroups = (rows: string[][]): FaqGroup[] => {
 		}
 		group.items.push({ question, answer });
 	}
+
+	return groups;
+};
+
+const readSaved = (): FaqGroup[] => {
+	try {
+		const raw = localStorage.getItem(SAVED_KEY);
+		return raw ? (JSON.parse(raw) as FaqGroup[]) : [];
+	} catch {
+		return [];
+	}
+};
+
+/**
+ * Returns the FAQ groups.
+ * Shows the last saved copy first, then fetches the sheet on every load.
+ * If the fetch fails, the saved copy stays. If nothing is saved, the list is empty.
+ */
+export const useFaqs = (): FaqGroup[] => {
+	const [groups, setGroups] = useState<FaqGroup[]>(readSaved);
+
+	useEffect(() => {
+		const controller = new AbortController();
+
+		fetchSheetRows(SHEET_ID, TAB_NAME, controller.signal)
+			.then((rows) => {
+				const data = buildFaqGroups(rows);
+				setGroups(data);
+				try {
+					localStorage.setItem(SAVED_KEY, JSON.stringify(data));
+				} catch {
+					/* storage unavailable, ignore */
+				}
+			})
+			.catch(() => {
+				/* keep the saved copy */
+			});
+
+		return () => controller.abort();
+	}, []);
 
 	return groups;
 };

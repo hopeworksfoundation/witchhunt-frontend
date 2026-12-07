@@ -1,48 +1,7 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { type FaqGroup, type FaqItem, useFaqs } from "@/lib/faqs-config";
 import { cn } from "@/lib/utils";
-
-type FaqItem = { question: string; answer: string[] };
-type FaqGroup = { title: string; items: FaqItem[] };
-
-// Hardcoded for now. Will come from the sheet in a later ticket.
-const FAQ_GROUPS: FaqGroup[] = [
-	{
-		title: "General participation & team structure",
-		items: [
-			{
-				question: "Who can participate as a teammate or mentor?",
-				answer: [
-					"The hackathon is open to both technical and non-technical participants, including working and non-working women.",
-					"Retired parents aged 60+ are encouraged to join as teammates. Experience is a huge asset and there is no upper age limit.",
-					"Mentors should be experienced developers, designers, product managers, or industry professionals willing to guide participants.",
-					"Mentoring is a voluntary and unpaid role: a way to give back to the community and network with other professionals.",
-				],
-			},
-			{
-				question: "What are the team requirements?",
-				answer: ["Answer coming soon."],
-			},
-			{
-				question: "Are external or inter-college members allowed?",
-				answer: ["Answer coming soon."],
-			},
-		],
-	},
-	{
-		title: "Mentorship program access",
-		items: [
-			{
-				question: "How does the mentoring process work?",
-				answer: ["Answer coming soon."],
-			},
-			{
-				question: 'What is the role of a "Mentee"?',
-				answer: ["Answer coming soon."],
-			},
-		],
-	},
-];
 
 const FaqRow = ({
 	item,
@@ -101,9 +60,16 @@ const FaqRow = ({
 };
 
 export const Faqs = () => {
-	const [openQuestion, setOpenQuestion] = useState<string | null>(
-		FAQ_GROUPS[0].items[0].question,
-	);
+	const groups = useFaqs();
+	// undefined = user hasn't clicked yet, so the first question stays open by default
+	const [picked, setPicked] = useState<string | null | undefined>(undefined);
+
+	if (groups.length === 0) return null;
+
+	const idOf = (group: FaqGroup, item: FaqItem) =>
+		`${group.title}::${item.question}`;
+	const openId =
+		picked === undefined ? idOf(groups[0], groups[0].items[0]) : picked;
 
 	return (
 		<section id="faqs" className="surface-ink section-pad">
@@ -116,24 +82,23 @@ export const Faqs = () => {
 				</div>
 
 				<div className="grid gap-12">
-					{FAQ_GROUPS.map((group) => (
+					{groups.map((group) => (
 						<div key={group.title}>
 							<h3 className="mb-5 inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-pink">
 								{group.title}
 							</h3>
 							<div className="grid gap-3">
-								{group.items.map((item) => (
-									<FaqRow
-										key={item.question}
-										item={item}
-										open={openQuestion === item.question}
-										onToggle={() =>
-											setOpenQuestion(
-												openQuestion === item.question ? null : item.question,
-											)
-										}
-									/>
-								))}
+								{group.items.map((item) => {
+									const id = idOf(group, item);
+									return (
+										<FaqRow
+											key={id}
+											item={item}
+											open={openId === id}
+											onToggle={() => setPicked(openId === id ? null : id)}
+										/>
+									);
+								})}
 							</div>
 						</div>
 					))}

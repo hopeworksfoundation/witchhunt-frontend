@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { type FaqGroup, type FaqItem, useFaqs } from "@/lib/faqs-config";
+import { type FaqGroup, type FaqItem, useFaqs } from "@/configs/faqs-config";
 import { cn } from "@/lib/utils";
 
 const FaqRow = ({

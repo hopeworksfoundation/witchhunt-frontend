@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
-import { useFooterInfo } from "@/lib/footer-config";
-import { useFooterSocials } from "@/lib/footer-socials-config";
+import { useFooterInfo } from "@/configs/footer-config";
+import { useFooterSocials } from "@/configs/footer-socials-config";
+import { getDriveImageUrl } from "@/lib/drive-image";
 
 const navItems = [
 	{ id: "tracks", label: "Tracks & Themes", href: "#tracks" },
@@ -10,17 +11,6 @@ const navItems = [
 	{ id: "faqs", label: "FAQs", href: "#faqs" },
 	{ id: "recordings", label: "Bootcamp Recordings", href: "#recordings" },
 ];
-
-export const getDriveImageUrl = (url: string): string => {
-	const match =
-		url.match(/\/file\/d\/([^/]+)/) ||
-		url.match(/\/d\/([^/]+)/) ||
-		url.match(/[?&]id=([^&]+)/);
-
-	return match
-		? `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`
-		: url;
-};
 
 export const Footer = () => {
 	const info = useFooterInfo();

@@ -22,7 +22,7 @@ export const Footer = () => {
 				<div className="grid gap-12 border-b border-on-ink/15 pb-12 md:grid-cols-[minmax(0,1.4fr)_0.7fr_0.9fr] md:gap-10">
 					<div>
 						<div className="flex items-start gap-5">
-							<div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl border border-brand-pink/30 bg-on-ink/5 shadow-[0_0_20px_rgba(236,72,153,0.12)]">
+							<div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl border border-brand-pink/30 bg-on-ink/5 shadow-[0_0_20px_color-mix(in_oklch,var(--color-brand-pink)_20%,transparent)]">
 								<img
 									src={getDriveImageUrl(info.logoUrl)}
 									alt="WitchHunt logo"

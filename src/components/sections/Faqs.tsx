@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { type FaqGroup, type FaqItem, useFaqs } from "@/lib/faqs-config";
+import { type FaqGroup, type FaqItem, useFaqs } from "@/configs/faqs-config";
 import { cn } from "@/lib/utils";
 
 const FaqRow = ({
@@ -16,7 +16,7 @@ const FaqRow = ({
 		<div
 			className={cn(
 				"card-glass transition-colors duration-300",
-				open && "border-brand-pink/50 bg-white/10",
+				open && "border-brand-pink/50 bg-on-ink/10",
 			)}
 		>
 			<button
@@ -84,7 +84,7 @@ export const Faqs = () => {
 				<div className="grid gap-12">
 					{groups.map((group) => (
 						<div key={group.title}>
-							<h3 className="mb-5 inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-pink">
+							<h3 className="mb-5 inline-flex rounded-full border border-on-ink/15 bg-on-ink/5 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-pink">
 								{group.title}
 							</h3>
 							<div className="grid gap-3">

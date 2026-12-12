@@ -1,54 +1,7 @@
-import logo from "@/assets/witchhuntlogonew.jpeg";
 import { Icon } from "@/components/ui/Icon";
-
-interface SiteInfo {
-	organisation: string;
-	organisationUrl: string;
-	supportEmail: string;
-	credit: string;
-	creditNote: string;
-	socials: {
-		id: string;
-		label: string;
-		url: string;
-		icon: string;
-	}[];
-}
-
-const info: SiteInfo = {
-	organisation: "HopeWorks Foundation",
-	organisationUrl: "https://hopeskipjump.org/",
-	supportEmail: "support@witchhunt.in",
-	credit: "Powered by AI",
-	creditNote: "Built with 🧡 by Alumni of HopeWorks",
-	socials: [
-		{ id: "x", label: "X", url: "https://x.com/hopeworksf", icon: "twitter" },
-		{
-			id: "linkedin",
-			label: "LinkedIn",
-			url: "https://www.linkedin.com/company/hopeworks-foundation/",
-			icon: "linkedin",
-		},
-		{
-			id: "instagram",
-			label: "Instagram",
-			url: "https://www.instagram.com/hopeworksfoundation/",
-			icon: "instagram",
-		},
-		{
-			id: "youtube",
-			label: "YouTube",
-			url: "https://www.youtube.com/@hopeworksfoundation3784",
-			icon: "youtube",
-		},
-		{
-			id: "facebook",
-			label: "Facebook",
-			url: "https://github.com/hopeworks-foundation",
-			icon: "facebook",
-		},
-	],
-};
+import { useFooterInfo } from "@/configs/footer-config";
+import { useFooterSocials } from "@/configs/footer-socials-config";
+import { getDriveImageUrl } from "@/lib/drive-image";
 
 const navItems = [
 	{ id: "tracks", label: "Tracks & Themes", href: "#tracks" },
@@ -60,35 +13,35 @@ const navItems = [
 ];
 
 export const Footer = () => {
+	const info = useFooterInfo();
+	const socials = useFooterSocials();
+	if (!info) return null;
 	return (
 		<footer className="surface-ink border-t border-brand-pink/30">
 			<div className="shell px-5 py-14 md:px-8 md:py-16">
 				<div className="grid gap-12 border-b border-on-ink/15 pb-12 md:grid-cols-[minmax(0,1.4fr)_0.7fr_0.9fr] md:gap-10">
 					<div>
 						<div className="flex items-start gap-5">
-							<div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl border border-brand-pink/30 bg-on-ink/5 shadow-[0_0_20px_rgba(236,72,153,0.12)]">
+							<div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl border border-brand-pink/30 bg-on-ink/5 shadow-[0_0_20px_color-mix(in_oklch,var(--color-brand-pink)_20%,transparent)]">
 								<img
-									src={logo}
+									src={getDriveImageUrl(info.logoUrl)}
 									alt="WitchHunt logo"
 									className="h-full w-full object-contain"
 								/>
 							</div>
 
 							<div className="min-w-0 pt-1">
-								<p className="eyebrow text-brand-orange">
-									Women in Technology Challenge
-								</p>
+								<p className="eyebrow text-brand-orange">{info.eyebrow}</p>
 								<p className="mt-2 font-display text-2xl font-extrabold md:text-3xl">
-									WitchHunt 2.0
+									{info.title}
 								</p>
 							</div>
 						</div>
 						<p className="mt-6 max-w-md text-sm leading-7 text-on-ink-muted">
-							A women-led AI hackathon by {info.organisation}, building
-							solutions for Education, Climate Action, Health and Smart Cities.
+							{info.description}
 						</p>
 						<div className="mt-7 flex flex-wrap gap-3">
-							{info.socials.map((social) => (
+							{socials.map((social) => (
 								<a
 									key={social.id}
 									href={social.url}

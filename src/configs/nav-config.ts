@@ -11,6 +11,39 @@ export type NavEntry =
 	| { type: "link"; label: string; href: string }
 	| { type: "dropdown"; label: string; links: NavLink[] };
 
+/** Shown until the sheet loads, or if it cannot be used. */
+export const DEFAULT_NAV: NavEntry[] = [
+	{ type: "link", label: "About", href: "#about" },
+	{
+		type: "dropdown",
+		label: "Hackathon",
+		links: [
+			{ label: "Tracks & Themes", href: "#tracks" },
+			{ label: "Event Roadmap", href: "#roadmap" },
+			{ label: "Awards & Recognition", href: "#awards" },
+			{ label: "Winners", href: "#winners" },
+			{ label: "FAQs", href: "#faqs" },
+			{ label: "Bootcamp Recordings", href: "#recordings" },
+		],
+	},
+	{
+		type: "dropdown",
+		label: "Community",
+		links: [
+			{ label: "Team", href: "#team" },
+			{ label: "Mentors", href: "#mentors" },
+			{ label: "Volunteers", href: "#volunteers" },
+			{ label: "Contribute", href: "#contribute" },
+			{ label: "Partners & Collaborators", href: "#partners" },
+		],
+	},
+	{ type: "link", label: "Past Editions", href: "#editions" },
+];
+
+/** Allows in-page anchors, same-site paths and https links only. */
+const isSafeHref = (href: string): boolean =>
+	/^(#|\/(?![/\\])|https:\/\/)/i.test(href);
+
 type NavRow = {
 	label: string;
 	href: string;
@@ -39,11 +72,13 @@ export const buildNav = (rows: string[][]): NavEntry[] | null => {
 				label: (row[iLabel] ?? "").trim(),
 				href: (row[iHref] ?? "").trim(),
 				parent: iParent < 0 ? "" : (row[iParent] ?? "").trim(),
-				enabled: (row[iEnabled] ?? "").trim() === "1",
+				enabled: ["1", "true"].includes(
+					(row[iEnabled] ?? "").trim().toLowerCase(),
+				),
 				order: Number.isFinite(orderValue) ? orderValue : index + 1,
 			};
 		})
-		.filter((row) => row.enabled && row.label && row.href)
+		.filter((row) => row.enabled && row.label && isSafeHref(row.href))
 		.sort((a, b) => a.order - b.order);
 
 	const entries: NavEntry[] = [];
@@ -56,7 +91,8 @@ export const buildNav = (rows: string[][]): NavEntry[] | null => {
 
 		let group = entries.find(
 			(entry): entry is Extract<NavEntry, { type: "dropdown" }> =>
-				entry.type === "dropdown" && entry.label === row.parent,
+				entry.type === "dropdown" &&
+				entry.label.toLowerCase() === row.parent.toLowerCase(),
 		);
 		if (!group) {
 			group = { type: "dropdown", label: row.parent, links: [] };
@@ -71,15 +107,18 @@ export const buildNav = (rows: string[][]): NavEntry[] | null => {
 const readSaved = (): NavEntry[] => {
 	try {
 		const raw = localStorage.getItem(SAVED_KEY);
-		return raw ? (JSON.parse(raw) as NavEntry[]) : [];
+		const saved: unknown = raw ? JSON.parse(raw) : null;
+		return Array.isArray(saved) && saved.length
+			? (saved as NavEntry[])
+			: DEFAULT_NAV;
 	} catch {
-		return [];
+		return DEFAULT_NAV;
 	}
 };
 
 /**
  * Shows the last saved menu immediately, then refreshes it from the sheet.
- * A failed request leaves the saved menu in place; with no saved menu, it stays empty.
+ * A failed request leaves the saved menu in place; with no saved menu, the default menu stays.
  */
 export const useNavConfig = (): NavEntry[] => {
 	const [nav, setNav] = useState<NavEntry[]>(readSaved);
@@ -90,8 +129,8 @@ export const useNavConfig = (): NavEntry[] => {
 		fetchSheetRows(SHEET_ID, TAB_NAME, controller.signal)
 			.then((rows) => {
 				const data = buildNav(rows);
-				if (!data) {
-					throw new Error("Navigation sheet is missing required columns.");
+				if (!data?.length) {
+					throw new Error("Navigation sheet has no usable rows.");
 				}
 
 				setNav(data);

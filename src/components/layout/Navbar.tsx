@@ -46,7 +46,7 @@ const NavDropdown = ({
 				{expanded && (
 					<ul className="grid gap-0.5 pb-1 pl-3 pt-1">
 						{links.map((item) => (
-							<li key={item.label}>
+							<li key={`${item.label}-${item.href}`}>
 								<a
 									href={item.href}
 									onClick={onSelect}
@@ -81,7 +81,7 @@ const NavDropdown = ({
 			>
 				{links.map((item) => (
 					<DropdownMenuItem
-						key={item.label}
+						key={`${item.label}-${item.href}`}
 						asChild
 						className="min-h-10 cursor-pointer rounded-md px-3 text-sm font-semibold"
 					>
@@ -161,7 +161,7 @@ export const Navbar = () => {
 				<ul className="hidden items-center gap-0.5 lg:flex">
 					{navItems.map((item) =>
 						item.type === "link" ? (
-							<li key={item.href}>
+							<li key={`${item.label}-${item.href}`}>
 								<a
 									href={item.href}
 									className="flex min-h-10 items-center rounded-md px-3 text-[0.8125rem] font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
@@ -209,7 +209,7 @@ export const Navbar = () => {
 					<ul className="grid gap-0.5">
 						{navItems.map((item) =>
 							item.type === "link" ? (
-								<li key={item.href}>
+								<li key={`${item.label}-${item.href}`}>
 									<a
 										href={item.href}
 										onClick={closeMobile}

@@ -145,7 +145,6 @@ export const Navbar = () => {
 				className="shell flex min-h-[4.5rem] items-center justify-between gap-3 px-5 md:min-h-[5rem] md:px-8"
 			>
 				{/* Brand */}
-				{/* biome-ignore lint/a11y/useValidAnchor: in-page anchor; onClick only closes the mobile menu */}
 				<a
 					href={resolveHref("#top")}
 					onClick={closeMobile}

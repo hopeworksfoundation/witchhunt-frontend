@@ -11,35 +11,6 @@ export type NavEntry =
 	| { type: "link"; label: string; href: string }
 	| { type: "dropdown"; label: string; links: NavLink[] };
 
-/** Shown until the sheet loads, or if it cannot be used. */
-export const DEFAULT_NAV: NavEntry[] = [
-	{ type: "link", label: "About", href: "#about" },
-	{
-		type: "dropdown",
-		label: "Hackathon",
-		links: [
-			{ label: "Tracks & Themes", href: "#tracks" },
-			{ label: "Event Roadmap", href: "#roadmap" },
-			{ label: "Awards & Recognition", href: "#awards" },
-			{ label: "Winners", href: "#winners" },
-			{ label: "FAQs", href: "#faqs" },
-			{ label: "Bootcamp Recordings", href: "#recordings" },
-		],
-	},
-	{
-		type: "dropdown",
-		label: "Community",
-		links: [
-			{ label: "Team", href: "#team" },
-			{ label: "Mentors", href: "#mentors" },
-			{ label: "Volunteers", href: "#volunteers" },
-			{ label: "Contribute", href: "#contribute" },
-			{ label: "Partners & Collaborators", href: "#partners" },
-		],
-	},
-	{ type: "link", label: "Past Editions", href: "#editions" },
-];
-
 /** Allows in-page anchors, same-site paths and https links only. */
 const isSafeHref = (href: string): boolean =>
 	/^(#|\/(?![/\\])|https:\/\/)/i.test(href);
@@ -108,17 +79,15 @@ const readSaved = (): NavEntry[] => {
 	try {
 		const raw = localStorage.getItem(SAVED_KEY);
 		const saved: unknown = raw ? JSON.parse(raw) : null;
-		return Array.isArray(saved) && saved.length
-			? (saved as NavEntry[])
-			: DEFAULT_NAV;
+		return Array.isArray(saved) && saved.length ? (saved as NavEntry[]) : [];
 	} catch {
-		return DEFAULT_NAV;
+		return [];
 	}
 };
 
 /**
  * Shows the last saved menu immediately, then refreshes it from the sheet.
- * A failed request leaves the saved menu in place; with no saved menu, the default menu stays.
+ * A failed request leaves the saved menu in place; with no saved menu, the list stays empty.
  */
 export const useNavConfig = (): NavEntry[] => {
 	const [nav, setNav] = useState<NavEntry[]>(readSaved);

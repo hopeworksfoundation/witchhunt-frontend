@@ -7,30 +7,12 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { type NavLink, useNavConfig } from "@/configs/nav-config";
 import { cn } from "@/lib/utils";
 
-// Navigation links
-const hackathonLinks = [
-	{ label: "Tracks & Themes", href: "#tracks" },
-	{ label: "Event Roadmap", href: "#roadmap" },
-	{ label: "Awards & Recognition", href: "#awards" },
-	{ label: "Winners", href: "#winners" },
-	{ label: "FAQs", href: "#faqs" },
-	{ label: "Bootcamp Recordings", href: "#recordings" },
-];
-
-const communityLinks = [
-	{ label: "Team", href: "#team" },
-	{ label: "Mentors", href: "#mentors" },
-	{ label: "Volunteers", href: "#volunteers" },
-	{ label: "Contribute", href: "#contribute" },
-	{ label: "Partners & Collaborators", href: "#partners" },
-];
-
-// Dropdown component
 type NavDropdownProps = {
 	label: string;
-	links: typeof hackathonLinks;
+	links: NavLink[];
 	mobile?: boolean;
 	onSelect?: () => void;
 };
@@ -64,7 +46,7 @@ const NavDropdown = ({
 				{expanded && (
 					<ul className="grid gap-0.5 pb-1 pl-3 pt-1">
 						{links.map((item) => (
-							<li key={item.label}>
+							<li key={`${item.label}-${item.href}`}>
 								<a
 									href={item.href}
 									onClick={onSelect}
@@ -99,7 +81,7 @@ const NavDropdown = ({
 			>
 				{links.map((item) => (
 					<DropdownMenuItem
-						key={item.label}
+						key={`${item.label}-${item.href}`}
 						asChild
 						className="min-h-10 cursor-pointer rounded-md px-3 text-sm font-semibold"
 					>
@@ -126,6 +108,7 @@ const RegistrationButton = () => {
 export const Navbar = () => {
 	const [scrolled, setScrolled] = useState(false);
 	const [mobileOpen, setMobileOpen] = useState(false);
+	const navItems = useNavConfig();
 
 	useEffect(() => {
 		const onScroll = () => setScrolled(window.scrollY > 24);
@@ -176,31 +159,22 @@ export const Navbar = () => {
 
 				{/* Desktop navigation */}
 				<ul className="hidden items-center gap-0.5 lg:flex">
-					<li>
-						<a
-							href="#about"
-							className="flex min-h-10 items-center rounded-md px-3 text-[0.8125rem] font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-						>
-							About
-						</a>
-					</li>
-
-					<li>
-						<NavDropdown label="Hackathon" links={hackathonLinks} />
-					</li>
-
-					<li>
-						<NavDropdown label="Community" links={communityLinks} />
-					</li>
-
-					<li>
-						<a
-							href="#editions"
-							className="flex min-h-10 items-center rounded-md px-3 text-[0.8125rem] font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-						>
-							Past Editions
-						</a>
-					</li>
+					{navItems.map((item) =>
+						item.type === "link" ? (
+							<li key={`${item.label}-${item.href}`}>
+								<a
+									href={item.href}
+									className="flex min-h-10 items-center rounded-md px-3 text-[0.8125rem] font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+								>
+									{item.label}
+								</a>
+							</li>
+						) : (
+							<li key={item.label}>
+								<NavDropdown label={item.label} links={item.links} />
+							</li>
+						),
+					)}
 				</ul>
 
 				{/* Registration button and Mobile Menu*/}
@@ -233,41 +207,27 @@ export const Navbar = () => {
 					className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background px-5 pb-6 pt-3 lg:hidden"
 				>
 					<ul className="grid gap-0.5">
-						<li>
-							{/* biome-ignore lint/a11y/useValidAnchor: in-page anchor; onClick only closes the mobile menu */}
-							<a
-								href="#about"
-								onClick={closeMobile}
-								className="flex min-h-11 items-center rounded-md px-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
-							>
-								About
-							</a>
-						</li>
-
-						<NavDropdown
-							label="Hackathon"
-							links={hackathonLinks}
-							mobile
-							onSelect={closeMobile}
-						/>
-
-						<NavDropdown
-							label="Community"
-							links={communityLinks}
-							mobile
-							onSelect={closeMobile}
-						/>
-
-						<li>
-							{/* biome-ignore lint/a11y/useValidAnchor: in-page anchor; onClick only closes the mobile menu */}
-							<a
-								href="#editions"
-								onClick={closeMobile}
-								className="flex min-h-11 items-center rounded-md px-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
-							>
-								Past Editions
-							</a>
-						</li>
+						{navItems.map((item) =>
+							item.type === "link" ? (
+								<li key={`${item.label}-${item.href}`}>
+									<a
+										href={item.href}
+										onClick={closeMobile}
+										className="flex min-h-11 items-center rounded-md px-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
+									>
+										{item.label}
+									</a>
+								</li>
+							) : (
+								<NavDropdown
+									key={item.label}
+									label={item.label}
+									links={item.links}
+									mobile
+									onSelect={closeMobile}
+								/>
+							),
+						)}
 					</ul>
 
 					<div className="pt-4">

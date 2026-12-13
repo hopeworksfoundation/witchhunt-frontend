@@ -1,14 +1,6 @@
 import type { ReactNode } from "react";
 import { edition } from "@/configs/editions-config";
 
-/** Visible while developing, hidden in the production build. */
-const Placeholder = ({ children }: { children: ReactNode }) =>
-	import.meta.env.DEV ? (
-		<div className="grid min-h-32 place-items-center rounded-2xl border-2 border-dashed border-brand-pink/50 p-4 text-center text-sm">
-			{children}
-		</div>
-	) : null;
-
 const Section = ({
 	title,
 	children,
@@ -36,7 +28,13 @@ export const PastEditionsPage = () => (
 				<p className="mt-4 mb-8 max-w-2xl text-lg text-on-ink-muted">
 					{edition.summary}
 				</p>
-				<Placeholder>Hero photo or video</Placeholder>
+				<div className="grid min-h-64 place-items-center rounded-2xl border border-brand-pink/30 bg-on-ink/5 p-8">
+					<img
+						src="https://witchhunt.in/witchhuntlogonew.jpeg"
+						alt="WitchHunt logo"
+						className="size-48 rounded-2xl object-contain"
+					/>
+				</div>
 			</div>
 		</header>
 
@@ -82,7 +80,18 @@ export const PastEditionsPage = () => (
 							<h3 className="text-2xl font-extrabold text-primary">
 								{result.winner}
 							</h3>
-							<Placeholder>Project name and one-line description</Placeholder>
+							<p className="font-semibold">{result.placement}</p>
+							<p>{result.solution}</p>
+							<div className="mt-2">
+								<h4 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
+									Members
+								</h4>
+								<ul className="mt-2 list-inside list-disc text-sm leading-6">
+									{result.members.map((member) => (
+										<li key={member}>{member}</li>
+									))}
+								</ul>
+							</div>
 							<p>Runner-up: {result.runnerUp}</p>
 							<p>Special mentions: {result.mentions.join(", ")}</p>
 						</div>
@@ -117,11 +126,6 @@ export const PastEditionsPage = () => (
 					</li>
 				))}
 			</ul>
-			{import.meta.env.DEV && (
-				<div className="mt-10">
-					<Placeholder>6–8 event photos and 1–2 participant quotes</Placeholder>
-				</div>
-			)}
 		</Section>
 	</>
 );

@@ -1,13 +1,13 @@
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { type NavLink, useNavConfig } from "@/configs/nav-config";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { type NavLink, useNavConfig } from "@/configs/nav-config";
 import { cn } from "@/lib/utils";
 
 type NavDropdownProps = {
@@ -210,7 +210,6 @@ export const Navbar = () => {
 						{navItems.map((item) =>
 							item.type === "link" ? (
 								<li key={item.href}>
-									{/* biome-ignore lint/a11y/useValidAnchor: in-page anchor closes the mobile menu */}
 									<a
 										href={item.href}
 										onClick={closeMobile}

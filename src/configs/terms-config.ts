@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { fetchSheetRows, findColumn } from "@/lib/sheet";
 
@@ -44,9 +43,7 @@ export const useTermsConditions = () => {
 				const conditionIndex = findColumn(rows[0], "conditions");
 
 				if (conditionIndex === -1) {
-					console.error(
-						"Terms & Conditions: condition column not found.",
-					);
+					console.error("Terms & Conditions: condition column not found.");
 					return;
 				}
 

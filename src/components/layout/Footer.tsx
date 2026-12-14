@@ -4,8 +4,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { useFooterInfo } from "@/configs/footer-config";
 import { useFooterSocials } from "@/configs/footer-socials-config";
-import { getDriveImageUrl } from "@/lib/drive-image";
 import { useTermsConditions } from "@/configs/terms-config";
+import { getDriveImageUrl } from "@/lib/drive-image";
 
 const navItems = [
 	{ id: "tracks", label: "Tracks & Themes", href: "#tracks" },

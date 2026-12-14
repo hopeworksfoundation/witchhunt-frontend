@@ -5,6 +5,7 @@ import { Modal } from "@/components/ui/Modal";
 import { useFooterInfo } from "@/configs/footer-config";
 import { useFooterSocials } from "@/configs/footer-socials-config";
 import { getDriveImageUrl } from "@/lib/drive-image";
+import { useTermsConditions } from "@/configs/terms-config";
 
 const navItems = [
 	{ id: "tracks", label: "Tracks & Themes", href: "#tracks" },
@@ -15,17 +16,10 @@ const navItems = [
 	{ id: "recordings", label: "Bootcamp Recordings", href: "#recordings" },
 ];
 
-const terms = [
-	"Teams must consist of a minimum of 3 and a maximum of 5 participants, of which at least one member must be a HopeWorks student.",
-	"Each team must ensure that at least 50% of its members are women.",
-	"The contest will be conducted in two phases. Phase 1 will be conducted virtually.",
-	"Phase 2 will be limited to the finalists shortlisted from Phase 1. The final round of Phase 2 will be conducted in person in Bengaluru in May 2026.",
-	"All registration and participant data will be handled in compliance with applicable government regulations and data confidentiality standards.",
-];
-
 export const Footer = () => {
 	const info = useFooterInfo();
 	const socials = useFooterSocials();
+	const terms = useTermsConditions();
 	const [termsOpen, setTermsOpen] = useState(false);
 	if (!info) return null;
 	return (

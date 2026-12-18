@@ -8,6 +8,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { type NavLink, useNavConfig } from "@/configs/nav-config";
+import { resolveHref } from "@/lib/href";
 import { cn } from "@/lib/utils";
 
 type NavDropdownProps = {
@@ -48,7 +49,7 @@ const NavDropdown = ({
 						{links.map((item) => (
 							<li key={`${item.label}-${item.href}`}>
 								<a
-									href={item.href}
+									href={resolveHref(item.href)}
 									onClick={onSelect}
 									className="flex min-h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
 								>
@@ -85,7 +86,7 @@ const NavDropdown = ({
 						asChild
 						className="min-h-10 cursor-pointer rounded-md px-3 text-sm font-semibold"
 					>
-						<a href={item.href}>{item.label}</a>
+						<a href={resolveHref(item.href)}>{item.label}</a>
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>
@@ -144,9 +145,8 @@ export const Navbar = () => {
 				className="shell flex min-h-[4.5rem] items-center justify-between gap-3 px-5 md:min-h-[5rem] md:px-8"
 			>
 				{/* Brand */}
-				{/* biome-ignore lint/a11y/useValidAnchor: in-page anchor; onClick only closes the mobile menu */}
 				<a
-					href="#top"
+					href={resolveHref("#top")}
 					onClick={closeMobile}
 					className="flex shrink-0 items-center gap-2.5 rounded-sm font-display font-extrabold text-foreground"
 					aria-label="WitchHunt, back to top"
@@ -163,7 +163,7 @@ export const Navbar = () => {
 						item.type === "link" ? (
 							<li key={`${item.label}-${item.href}`}>
 								<a
-									href={item.href}
+									href={resolveHref(item.href)}
 									className="flex min-h-10 items-center rounded-md px-3 text-[0.8125rem] font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
 								>
 									{item.label}
@@ -211,7 +211,7 @@ export const Navbar = () => {
 							item.type === "link" ? (
 								<li key={`${item.label}-${item.href}`}>
 									<a
-										href={item.href}
+										href={resolveHref(item.href)}
 										onClick={closeMobile}
 										className="flex min-h-11 items-center rounded-md px-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
 									>

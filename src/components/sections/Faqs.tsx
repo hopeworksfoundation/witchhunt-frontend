@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type FaqGroup, type FaqItem, useFaqs } from "@/configs/faqs-config";
 import { cn } from "@/lib/utils";
 
@@ -63,6 +63,13 @@ export const Faqs = () => {
 	const groups = useFaqs();
 	// undefined = user hasn't clicked yet, so the first question stays open by default
 	const [picked, setPicked] = useState<string | null | undefined>(undefined);
+
+	// The section renders after the sheet loads, so scroll to it then.
+	useEffect(() => {
+		if (groups.length && window.location.hash === "#faqs") {
+			document.getElementById("faqs")?.scrollIntoView();
+		}
+	}, [groups.length]);
 
 	if (groups.length === 0) return null;
 

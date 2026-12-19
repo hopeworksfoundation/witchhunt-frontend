@@ -57,7 +57,7 @@ export const Roadmap = () => {
 						aria-hidden="true"
 					/>
 					{timeline.map((item, index) => (
-						<li key={index} className="relative pt-16">
+						<li key={`${item.title}-${item.date}`} className="relative pt-16">
 							<span
 								className="absolute left-0 top-0 grid size-12 place-items-center rounded-2xl font-display text-sm font-extrabold text-primary-foreground shadow-[var(--shadow-lift)]"
 								style={{ background: "var(--gradient-brand)" }}
@@ -80,7 +80,10 @@ export const Roadmap = () => {
 				{/* Mobile / tablet: compact stepped list */}
 				<ol className="grid gap-4 lg:hidden">
 					{timeline.map((item, index) => (
-						<li key={index} className="card-base card-hover flex gap-4 p-5">
+						<li
+							key={`${item.title}-${item.date}`}
+							className="card-base card-hover flex gap-4 p-5"
+						>
 							<span
 								className="grid size-10 shrink-0 place-items-center rounded-xl font-display text-xs font-extrabold text-primary-foreground"
 								style={{ background: "var(--gradient-brand)" }}

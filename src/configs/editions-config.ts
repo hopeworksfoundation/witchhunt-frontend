@@ -82,8 +82,7 @@ export const buildEdition = (rows: string[][]): Edition | null => {
 	};
 	if (Object.values(columns).some((column) => column < 0)) return null;
 
-	const getCell = (row: string[], column: number) =>
-		(row[column] ?? "").trim();
+	const getCell = (row: string[], column: number) => (row[column] ?? "").trim();
 
 	const data: SheetRow[] = body
 		.map((row, index) => {
@@ -179,7 +178,10 @@ export const useEdition = (): Edition | null => {
 			})
 			.catch((error: unknown) => {
 				if (error instanceof Error && error.name === "AbortError") return;
-				console.error("Failed to load past editions from Google Sheets.", error);
+				console.error(
+					"Failed to load past editions from Google Sheets.",
+					error,
+				);
 			});
 
 		return () => controller.abort();

@@ -10,7 +10,7 @@ const SAVED_KEY = "past-editions-v1";
  *
  *   type | order | title | value | description | photo | placement | members | runner_up | mentions
  *
- * `meta` contains the edition title (title), summary (description), and hero image (photo).
+ * `photo` contains the hero image for meta rows and the image for result and partner rows.
  * `section` rows set a section heading (title is stats, journey, results, partners, or recordings;
  * value is the heading). Other rows use type `stat`, `journey`, `result`, `partner`, or
  * `recording`. Put multiple members and mentions on separate lines.
@@ -39,7 +39,7 @@ export type Edition = {
 	};
 	stats: Array<[string, string]>;
 	journey: Array<[string, string]>;
-	partners: Array<[string, string]>;
+	partners: Array<{ name: string; role: string; logo: string }>;
 	recordings: Array<[string, string]>;
 	results: EditionResult[];
 };
@@ -131,7 +131,11 @@ export const buildEdition = (rows: string[][]): Edition | null => {
 		sectionTitles,
 		stats: entriesOf("stat").map((row) => [row.value, row.title]),
 		journey: entriesOf("journey").map((row) => [row.title, row.description]),
-		partners: entriesOf("partner").map((row) => [row.title, row.description]),
+		partners: entriesOf("partner").map((row) => ({
+			name: row.title,
+			role: row.description,
+			logo: row.photo,
+		})),
 		recordings: entriesOf("recording").map((row) => [row.title, row.value]),
 		results: entriesOf("result").map((row) => ({
 			track: row.title,

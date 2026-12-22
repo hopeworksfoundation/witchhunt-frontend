@@ -106,10 +106,23 @@ export const PastEditionsPage = () => {
 
 			<Section title={edition.sectionTitles.partners} dark>
 				<ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-					{edition.partners.map(([name, role]) => (
-						<li key={name} className="card-glass p-5">
-							<p className="font-display font-bold">{name}</p>
-							<p className="text-sm text-on-ink-muted">{role}</p>
+					{edition.partners.map((partner) => (
+						<li
+							key={partner.name}
+							className="card-glass grid content-start gap-4 p-5"
+						>
+							{partner.logo && (
+								<div className="flex h-28 items-center justify-center overflow-hidden rounded-xl bg-white px-5 py-3">
+									<img
+										src={partner.logo}
+										alt={`${partner.name} logo`}
+										loading="lazy"
+										className="max-h-full max-w-full object-contain"
+									/>
+								</div>
+							)}
+							<p className="font-display font-bold">{partner.name}</p>
+							<p className="text-sm text-on-ink-muted">{partner.role}</p>
 						</li>
 					))}
 				</ul>

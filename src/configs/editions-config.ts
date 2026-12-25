@@ -1,5 +1,5 @@
-import { fetchSheetRows, findColumn } from "@/lib/sheet";
 import { useEffect, useState } from "react";
+import { fetchSheetRows, findColumn } from "@/lib/sheet";
 
 const SHEET_ID = "1yo7ImeRT_2Fhz6m3wcKtEv2k7KV7wkjcsBLdVgZvcd4";
 const TAB_NAME = "past_edition";
@@ -120,7 +120,8 @@ export const buildEdition = (rows: string[][]): Edition | null => {
 		const key = sectionKeys.find((section) => section === row.title);
 		if (key && row.value) sectionTitles[key] = row.value;
 	}
-	if (sectionKeys.some((key) => key !== "journey" && !sectionTitles[key])) return null;
+	if (sectionKeys.some((key) => key !== "journey" && !sectionTitles[key]))
+		return null;
 
 	const entriesOf = (type: string) => data.filter((row) => row.type === type);
 

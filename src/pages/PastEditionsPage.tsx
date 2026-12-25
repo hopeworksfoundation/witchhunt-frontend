@@ -46,7 +46,11 @@ const SectionNav = ({ items }: { items: { id: string; title: string }[] }) => {
 
 	useEffect(() => {
 		const observer = new IntersectionObserver(
-			(entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) setActive(entry.target.id);
+				});
+			},
 			{ rootMargin: "-30% 0px -65% 0px" },
 		);
 		items.forEach(({ id }) => {
@@ -54,7 +58,7 @@ const SectionNav = ({ items }: { items: { id: string; title: string }[] }) => {
 			if (el) observer.observe(el);
 		});
 		return () => observer.disconnect();
-	}, [items.map((i) => i.id).join()]);
+	}, [items]);
 
 	return (
 		<nav aria-label="On this page" className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">

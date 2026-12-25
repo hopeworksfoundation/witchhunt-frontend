@@ -6,6 +6,7 @@ import { useFooterInfo } from "@/configs/footer-config";
 import { useFooterSocials } from "@/configs/footer-socials-config";
 import { useTermsConditions } from "@/configs/terms-config";
 import { getDriveImageUrl } from "@/lib/drive-image";
+import { resolveHref } from "@/lib/href";
 
 const navItems = [
 	{ id: "tracks", label: "Tracks & Themes", href: "#tracks" },
@@ -69,7 +70,7 @@ export const Footer = () => {
 								{navItems.map((item) => (
 									<li key={item.id}>
 										<a
-											href={item.href}
+											href={resolveHref(item.href)}
 											className="transition-colors hover:text-on-ink"
 										>
 											{item.label}

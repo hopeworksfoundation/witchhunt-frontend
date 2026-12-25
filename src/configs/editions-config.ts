@@ -120,7 +120,8 @@ export const buildEdition = (rows: string[][]): Edition | null => {
 		const key = sectionKeys.find((section) => section === row.title);
 		if (key && row.value) sectionTitles[key] = row.value;
 	}
-	if (Object.values(sectionTitles).some((title) => !title)) return null;
+	if (sectionKeys.some((key) => key !== "journey" && !sectionTitles[key]))
+		return null;
 
 	const entriesOf = (type: string) => data.filter((row) => row.type === type);
 

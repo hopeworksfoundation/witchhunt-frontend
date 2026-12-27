@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { fetchSheetRows, findColumn } from "../lib/sheet";
 
@@ -9,121 +8,118 @@ const CACHE_KEY = "witchhunt-active-phase";
 const REFRESH_INTERVAL = 60_000;
 
 export type HackathonPhase =
-  | "pre-registration"
-  | "registration"
-  | "idea-submission"
-  | "shortlisting"
-  | "final-hackathon";
+	| "pre-registration"
+	| "registration"
+	| "idea-submission"
+	| "shortlisting"
+	| "final-hackathon";
 
 const DEFAULT_PHASE: HackathonPhase = "pre-registration";
 
 const VALID_PHASES: HackathonPhase[] = [
-  "pre-registration",
-  "registration",
-  "idea-submission",
-  "shortlisting",
-  "final-hackathon",
+	"pre-registration",
+	"registration",
+	"idea-submission",
+	"shortlisting",
+	"final-hackathon",
 ];
 
 function isValidPhase(value: string): value is HackathonPhase {
-  return VALID_PHASES.includes(value as HackathonPhase);
+	return VALID_PHASES.includes(value as HackathonPhase);
 }
 
 function readCachedPhase(): HackathonPhase {
-  try {
-    const cached = localStorage.getItem(CACHE_KEY);
+	try {
+		const cached = localStorage.getItem(CACHE_KEY);
 
-    if (cached && isValidPhase(cached)) {
-      return cached;
-    }
-  } catch (error) {
-    console.warn("Unable to read cached phase:", error);
-  }
+		if (cached && isValidPhase(cached)) {
+			return cached;
+		}
+	} catch (error) {
+		console.warn("Unable to read cached phase:", error);
+	}
 
-  return DEFAULT_PHASE;
+	return DEFAULT_PHASE;
 }
 
 function getPhaseFromRows(rows: string[][]): HackathonPhase {
-  if (rows.length < 2) {
-    throw new Error("Phase configuration is empty.");
-  }
+	if (rows.length < 2) {
+		throw new Error("Phase configuration is empty.");
+	}
 
-  const keyIndex = findColumn(rows[0], "key");
-  const valueIndex = findColumn(rows[0], "value");
+	const keyIndex = findColumn(rows[0], "key");
+	const valueIndex = findColumn(rows[0], "value");
 
-  if (keyIndex === -1 || valueIndex === -1) {
-    throw new Error("Missing key or value columns.");
-  }
+	if (keyIndex === -1 || valueIndex === -1) {
+		throw new Error("Missing key or value columns.");
+	}
 
-  const phaseRow = rows.slice(1).find(
-    (row) => row[keyIndex]?.trim() === "active_phase"
-  );
+	const phaseRow = rows
+		.slice(1)
+		.find((row) => row[keyIndex]?.trim() === "active_phase");
 
-  const phase = phaseRow?.[valueIndex]?.trim();
+	const phase = phaseRow?.[valueIndex]?.trim();
 
-  if (!phase || !isValidPhase(phase)) {
-    throw new Error(`Invalid active phase: ${phase}`);
-  }
+	if (!phase || !isValidPhase(phase)) {
+		throw new Error(`Invalid active phase: ${phase}`);
+	}
 
-  return phase;
+	return phase;
 }
 
 export function usePhaseConfig() {
-  const [activePhase, setActivePhase] =
-    useState<HackathonPhase>(readCachedPhase);
+	const [activePhase, setActivePhase] =
+		useState<HackathonPhase>(readCachedPhase);
 
-  const [loading, setLoading] = useState(true);
+	const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    let fetching = false;
+	useEffect(() => {
+		const controller = new AbortController();
+		let fetching = false;
 
-    async function loadPhase() {
-      if (fetching || controller.signal.aborted) return;
+		async function loadPhase() {
+			if (fetching || controller.signal.aborted) return;
 
-      fetching = true;
+			fetching = true;
 
-      try {
-        const rows = await fetchSheetRows(
-          SHEET_ID,
-          TAB_NAME,
-          controller.signal
-        );
+			try {
+				const rows = await fetchSheetRows(
+					SHEET_ID,
+					TAB_NAME,
+					controller.signal,
+				);
 
-        const phase = getPhaseFromRows(rows);
+				const phase = getPhaseFromRows(rows);
 
-        setActivePhase(phase);
+				setActivePhase(phase);
 
-        try {
-          localStorage.setItem(CACHE_KEY, phase);
-        } catch (error) {
-          console.warn("Unable to save active phase:", error);
-        }
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error("Unable to fetch active phase:", error);
-        }
-      } finally {
-        fetching = false;
+				try {
+					localStorage.setItem(CACHE_KEY, phase);
+				} catch (error) {
+					console.warn("Unable to save active phase:", error);
+				}
+			} catch (error) {
+				if (!controller.signal.aborted) {
+					console.error("Unable to fetch active phase:", error);
+				}
+			} finally {
+				fetching = false;
 
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
+				if (!controller.signal.aborted) {
+					setLoading(false);
+				}
+			}
+		}
 
-    loadPhase();
+		loadPhase();
 
-    const intervalId = window.setInterval(
-      loadPhase,
-      REFRESH_INTERVAL
-    );
+		const intervalId = window.setInterval(loadPhase, REFRESH_INTERVAL);
 
-    return () => {
-      window.clearInterval(intervalId);
-      controller.abort();
-    };
-  }, []);
+		return () => {
+			window.clearInterval(intervalId);
+			controller.abort();
+		};
+	}, []);
 
-  return { activePhase, loading };
+	return { activePhase, loading };
 }

@@ -8,6 +8,9 @@ import PreRegistrationHero from "./components/sections/PreRegistrationHero";
 import { Roadmap } from "./components/sections/Roadmap";
 import { Faqs } from "./components/sections/Faqs";
 
+import { isPastEditions } from "./lib/href";
+import { PastEditionsPage } from "./pages/PastEditionsPage";
+
 import {
   usePhaseConfig,
   type HackathonPhase,
@@ -29,7 +32,9 @@ const App = () => {
       <Navbar />
 
       <main>
-        {loading ? (
+        {isPastEditions ? (
+          <PastEditionsPage />
+        ) : loading ? (
           <div className="section-pad shell text-center">
             <p>Loading WitchHunt...</p>
           </div>

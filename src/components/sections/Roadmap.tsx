@@ -1,45 +1,8 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const timeline = [
-	{
-		date: "8th March 2026",
-		title: "Registration & Team Formation",
-		description:
-			"Participants register and form teams to kickstart their hackathon journey.",
-	},
-	{
-		date: "15th March 2026",
-		title: "Bootcamp",
-		description:
-			"Participants attend learning sessions and workshops to prepare for the hackathon.",
-	},
-	{
-		date: "22nd March 2026",
-		title: "Ideation & Problem Selection",
-		description:
-			"Teams brainstorm ideas, identify real-world problems and finalise their solutions.",
-	},
-	{
-		date: "29th March 2026",
-		title: "Hackathon Kickoff",
-		description:
-			"The hackathon officially begins as teams start building their innovative solutions.",
-	},
-	{
-		date: "5th April 2026",
-		title: "Mentorship & Review",
-		description:
-			"Teams receive guidance from mentors and refine their projects based on feedback.",
-	},
-	{
-		date: "12th April 2026",
-		title: "Final Demo Day",
-		description:
-			"Teams present their completed projects and demonstrate their solutions to the judges.",
-	},
-];
+import { useRoadmap } from "@/configs/roadmap-config";
 
 export const Roadmap = () => {
+	const timeline = useRoadmap();
 	return (
 		<section id="roadmap" className="section-pad">
 			<div className="shell">
